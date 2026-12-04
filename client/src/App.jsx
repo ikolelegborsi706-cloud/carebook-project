@@ -1,8 +1,8 @@
 
 import './App.css'
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom'
-import Header from './componenets/Header'
-import Footer from './componenets/Footer'
+import Header from './components/Header'
+import Footer from './components/Footer'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import NotFound from './pages/NotFound'
@@ -11,12 +11,12 @@ import DoctorProfile from './pages/DoctorProfile'
 import ForgotPassword from './pages/ForgotPassword'
 import HomePage from './pages/Home'
 import AdminDashboard from './pages/Dashboards/AdminDashboard'
-import PatientDashboard from './pages/Dashboards/PatientDashboard'
 import DoctorDashboard from './pages/Dashboards/DoctorDashboard'
 import DashboardLayout from './pages/Dashboards/layout/DashboardLayout'
 import { useAuth } from './context/AuthContext'
-import ProtectedRoute from "./componenets/protectedRoute"
+import ProtectedRoute from "./components/protectedRoute"
 import "./App.css";
+import { PatientAppointments, PatientNotes, PatientOverview, PatientPayments } from './pages/Dashboards/PatientDashboard'
 
 function DashboardRedirect() {
   const { user } = useAuth();
@@ -65,6 +65,11 @@ function App() {
         {/* { Retricts all doctor dashboard pasges to users with the doctor role. } */}
         <Route element={<ProtectedRoute role={['patient']} />}>
           <Route path='/patient' element={<DashboardLayout role='patient' />}>
+
+          <Route index element={<PatientOverview />} />
+          <Route path="appointments" element={<PatientAppointments />} />
+          <Route path="notes" element={<PatientNotes />} />
+          <Route path="payments" element={<PatientPayments />} />
 
 
           </Route>
