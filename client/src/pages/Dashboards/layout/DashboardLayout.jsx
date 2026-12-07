@@ -18,6 +18,7 @@ import logoOnDark from "../../../assets/logo/logo-on-dark.svg";
 import logo from "../../../assets/logo/logo.svg";
 import { FiUsers } from "react-icons/fi";
 import { useAuth } from '../../../context/AuthContext';
+import Avatar from '../../../components/Avatar';
 
 
 
@@ -36,10 +37,10 @@ const ASIDEMENU = {
         heading: "Doctor workspace",
         items: [
             { to: "/doctor", label: "Overview", icon: CiHome },
-            { to: "/doctors/schedule", label: "Schedule", icon: CiCalendar },
-            { to: "/patient/profile", label: "Profile & availability", icon: FaRegClock },
-            { to: "/patient/notes", label: "Visit notes", icon: BsFileEarmarkTextFill },
-            { to: "/patient/earnings", label: "Earnings", icon: GiMoneyStack },
+            { to: "/doctor/schedule", label: "Schedule", icon: CiCalendar },
+            { to: "/doctor/profile", label: "Profile & availability", icon: FaRegClock },
+            { to: "/doctor/notes", label: "Visit notes", icon: BsFileEarmarkTextFill },
+            { to: "/doctor/earnings", label: "Earnings", icon: GiMoneyStack },
         ]
     },
     admin: {
@@ -96,6 +97,7 @@ function DashboardLayout({ role }) {
                     }
                 </nav>
                 <div className='dash-me'>
+                    {role === 'doctor' ? (<Avatar name={user.name} color={"blue"}/>) : (<Avatar name={user.name} color={"orange"}/>)}
                     <div className='dash-me-text'>
                         <strong>
                             {role === 'doctor' ? `Dr ${user.name}` : user.name}

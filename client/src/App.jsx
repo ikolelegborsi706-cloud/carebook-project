@@ -11,12 +11,13 @@ import DoctorProfile from './pages/DoctorProfile'
 import ForgotPassword from './pages/ForgotPassword'
 import HomePage from './pages/Home'
 import AdminDashboard from './pages/Dashboards/AdminDashboard'
-import DoctorDashboard from './pages/Dashboards/DoctorDashboard'
+import  { DoctorEarnings, DoctorOverview, DoctorProfilePage, DoctorSchedule } from './pages/Dashboards/DoctorDashboard'
 import DashboardLayout from './pages/Dashboards/layout/DashboardLayout'
 import { useAuth } from './context/AuthContext'
 import ProtectedRoute from "./components/protectedRoute"
 import "./App.css";
 import { PatientAppointments, PatientNotes, PatientOverview, PatientPayments } from './pages/Dashboards/PatientDashboard'
+import Doctors from './pages/Doctors'
 
 function DashboardRedirect() {
   const { user } = useAuth();
@@ -45,6 +46,8 @@ function App() {
         {/* {wrap public pages with the shared Header and Footer components} */}
         <Route element={<PublicLayout />}>
           <Route path='/' element={<HomePage />} />
+          <Route path='/doctors' element={<Doctors />} />
+          <Route path='/doctors/:id' element={<DoctorProfile />} />
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
           <Route path='/forgot-password' element={<ForgotPassword />} />
@@ -70,21 +73,23 @@ function App() {
           <Route path="appointments" element={<PatientAppointments />} />
           <Route path="notes" element={<PatientNotes />} />
           <Route path="payments" element={<PatientPayments />} />
-
-
           </Route>
         </Route>
 
         {/* { Retricts all doctor dashboard pasges to users with the doctor role. } */}
         <Route element={<ProtectedRoute role={['doctor']} />}>
           <Route path='/doctor' element={<DashboardLayout role='doctor' />}>
-
+           <Route index element={<DoctorOverview />} />
+          <Route path="schedule" element={<DoctorSchedule />} />
+          <Route path="profile" element={<DoctorProfilePage />} />
+          <Route path="earnings" element={<DoctorEarnings />} />
 
           </Route>
         </Route>
         {/* { Retricts all doctor dashboard pasges to users with the doctor role. } */}
         <Route element={<ProtectedRoute role={['admin']} />}>
           <Route path='/admin' element={<DashboardLayout role='admin' />}>
+          
 
           </Route>
         </Route>
