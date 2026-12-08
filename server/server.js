@@ -3,6 +3,8 @@ import express from 'express'
 import { connectDB } from './config/db.js';
 import authRoutes from "./routes/authRoutes.js"
 import cors from "cors";
+import doctorRoutes from "./routes/doctorRoutes.js";
+import appointmentRoutes from "./routes/appointmentRoutes.js";
 
 
 
@@ -18,6 +20,12 @@ app.use(cors({
 app.use(express.json());
 // this route handles all authentification and authorization
 app.use("/api/auth", authRoutes);
+
+// this route will handle all doctors endpoints.
+app.use("/api/doctors", doctorRoutes);
+
+// this route will handle all appointment endpoints
+app.use("/api/appointments", appointmentRoutes);
 
 // test home route
 app.get("/", (req, res) => res.json("Helloooo"));
