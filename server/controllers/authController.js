@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
-import User from '../models/Users.js';
+import User from '../models/User.js';
 import Doctor from '../models/doctorModel.js';
 // import { ApiError } from '../utils/ApiError.js';
 import { sendEmail } from '../utils/sendEmail.js';

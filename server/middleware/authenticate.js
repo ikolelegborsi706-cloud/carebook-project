@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import User from '../models/Users.js';
+import User from '../models/User.js';
 import { ApiError } from '../utils/ApiError.js';
 
 // Who are you? Checks the token and loads the current user.
