@@ -23,6 +23,13 @@ const ADMIN_FIELDS = ['name', 'mdcnNumber', ...PROFILE_FIELDS];
 
 // Checks that the schema can't do on its own.
 function checkProfile(fields) {
+  if (fields.fee !== undefined) {
+    const fee = Number(fields.fee);
+    if (!Number.isFinite(fee) || fee < 0) {
+      throw new ApiError(400, 'Fee must be a positive number');
+    }
+    fields.fee = fee;
+  }
   if (fields.visitTypes !== undefined) {
     if (!Array.isArray(fields.visitTypes) || !fields.visitTypes.length
       || fields.visitTypes.some((v) => !VISIT_TYPES.includes(v))) {

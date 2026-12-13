@@ -48,6 +48,7 @@ const doctorSchema = new mongoose.Schema(
       count: { type: Number, default: 0, min: 0 },
     },
 
+    fee: { type: Number, default: 0, min: 0 },
     approved: { type: Boolean, default: false },
     // Set when an admin turns down a doctor's application. Approving clears it.
     rejection: {

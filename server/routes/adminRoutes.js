@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { protect, authorize } from '../middleware/authenticate.js';
-import { adminStats, approveDoctor, listAllDoctors, listUsers, setUserActive } from '../controllers/adminController.js';
+import { adminStats, approveDoctor, listAllDoctors, listUsers, rejectDoctor, setUserActive } from '../controllers/adminController.js';
 
 const router = Router();
 
@@ -15,6 +15,9 @@ router.get('/doctors', listAllDoctors);
 router.patch('/doctors/:id/approve', approveDoctor);
 
 // route for admin to reject a doctor
+router.patch('/doctors/:id/reject',rejectDoctor)
+
+// route for the admin to get all the statistics
 router.get('/stats', adminStats);
 
 //route for th admin to get and list all the statistics

@@ -15,6 +15,7 @@ export function useFetch(url) {
     setError('');
     apiFetch(url)
       .then((result) => {
+        console.log(result);
         if (!ignore) setData(result);
       })
       .catch((err) => {

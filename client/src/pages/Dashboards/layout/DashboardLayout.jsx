@@ -1,5 +1,5 @@
-import React from 'react'
-import { Link, NavLink, Outlet } from "react-router-dom"
+import React, { useEffect } from 'react'
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 import { CiHome } from "react-icons/ci";
 import { FaSearch } from "react-icons/fa";
 import { CiCalendar } from "react-icons/ci";
@@ -19,6 +19,7 @@ import logo from "../../../assets/logo/logo.svg";
 import { FiUsers } from "react-icons/fi";
 import { useAuth } from '../../../context/AuthContext';
 import Avatar from '../../../components/Avatar';
+import { useFetch } from '../../../hooks/useFetch';
 
 
 
@@ -66,6 +67,18 @@ function DashboardLayout({ role }) {
     const { user, logout } = useAuth();
     const [open, setOpen] = useState(false);
     const menu = ASIDEMENU[role];
+    const {pathname} = useLocation();
+    // Admins see the counts
+    const stats = useFetch(role === "admin" ? "/admin/stats" : null);
+    const refetchedStats = stats.refetch;
+
+    // On each page change: close the menu and refetch the counts
+    useEffect(() => {
+        setOpen(false);
+        if(role === "admin"){
+            return refetchedStats();
+        }
+    }, [pathname, role, refetchedStats]);
 
 
     return (

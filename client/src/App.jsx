@@ -10,7 +10,7 @@ import ResetPassword from './pages/ResetPassword'
 import DoctorProfile from './pages/DoctorProfile'
 import ForgotPassword from './pages/ForgotPassword'
 import HomePage from './pages/Home'
-import AdminDashboard from './pages/Dashboards/AdminDashboard'
+import { AdminAppointments, AdminDoctors, AdminOverview, AdminPayments, AdminUsers } from './pages/Dashboards/AdminDashboard'
 import  { DoctorEarnings, DoctorOverview, DoctorProfilePage, DoctorSchedule } from './pages/Dashboards/DoctorDashboard'
 import DashboardLayout from './pages/Dashboards/layout/DashboardLayout'
 import { useAuth } from './context/AuthContext'
@@ -87,12 +87,20 @@ function App() {
           </Route>
         </Route>
         {/* { Retricts all doctor dashboard pasges to users with the doctor role. } */}
-        <Route element={<ProtectedRoute role={['admin']} />}>
+        <Route element={<ProtectedRoute roles={['admin']} />}>
           <Route path='/admin' element={<DashboardLayout role='admin' />}>
-          
-
+          {/* shows the admin dashboard overview */}
+          <Route index element={<AdminOverview/>} />
+          {/* let the admin review and manage doctor accounts */}
+          <Route path='doctors' element={<AdminDoctors />} />
+          {/* { let's the admin manage user accounts} */}
+          <Route path='users' element={<AdminUsers />} />
+          {/* {let's the admin review and manage appointments} */}
+          <Route path='appointments' element={<AdminAppointments />} />
+          {/* {let's the admin review and manage payments}  */}
+          <Route path='payments' element={<AdminPayments />} />
           </Route>
-        </Route>
+          </Route>
       </Routes>
 
 

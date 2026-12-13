@@ -4,7 +4,10 @@ export const VISIT_LABELS = { in_person: 'In person', video: 'Video call' };
 
 export const visitTypesText = (types = []) => types.map((t) => VISIT_LABELS[t] || t).join(' · ');
 
-export const naira = (amount) => `₦${Number(amount).toLocaleString('en-NG')}`;
+export const naira = (amount) => {
+  const value = Number(amount);
+  return `₦${(Number.isFinite(value) ? value : 0).toLocaleString('en-NG')}`;
+};
 // Payments are stored in kobo (100 kobo = ₦1), as Paystack expects.
 export const nairaFromKobo = (kobo) => naira((kobo || 0) / 100);
 

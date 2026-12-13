@@ -596,13 +596,13 @@ label.check input { width: auto; margin: 0; accent-color: var(--brand); }
 .doctor-list { display: grid; gap: .9rem; }
 .doctor-row { display: flex; gap: 1.25rem; padding: 1.25rem; }
 .doctor-row-main { flex: 1; min-width: 0; }
-.doctor-row-top { display: flex; justify-content: space-between; gap: 1rem; }
+.doctor-row-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 1rem; }
 .doctor-row h2 { font-size: 1.15rem; margin: 0; }
 .doctor-row h2 a { color: var(--ink); text-decoration: none; }
 .doctor-row h2 a:hover { color: var(--brand-dark); text-decoration: underline; }
 .doctor-row-top p { margin: .15rem 0 0; }
-.doctor-fee { text-align: right; display: flex; flex-direction: column; }
-.doctor-fee strong { font-size: 1.15rem; }
+.doctor-fee { justify-self: end; text-align: right; display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+.doctor-fee strong { font-size: 1.15rem; line-height: 1.2; }
 .doctor-row-facts { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: .65rem 0 0; }
 .doctor-row-facts span { display: inline-flex; align-items: center; gap: .3rem; }
 .doctor-bio { margin: .5rem 0 0; }
