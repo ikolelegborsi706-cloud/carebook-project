@@ -58,6 +58,18 @@ export async function register(req, res) {
     // New doctors stay hidden until an admin checks their licence and approves them.
     await Doctor.create({ user: user._id, name: user.name, specialty, mdcnNumber, approved: false });
   }
+  const welcomeText = role === 'doctor' ?
+       `Hello ${firstname}, \n\n Welcome to CareBook App. Your doctor account is waiting approval before your profile is visible to patients.`
+      : `Hello ${firstname}, \n\n Welcome to CareBook App. Your account is readfy and you can now login find and book an appointment with your doctors.`;
+      try {
+        await sendEmail({
+          to: user.email,
+          subject: 'Welcome to CareBpook App',
+          text: welcomeText,
+        });
+      } catch (error) {
+        console.error('Failed to send welcome email:', error);
+      }
   res.status(201).json({ token: signToken(user), user: user.toSafeObject() });
 }
 
@@ -111,5 +123,14 @@ export async function resetPassword(req, res) {
   user.resetTokenHash = undefined;
   user.resetTokenExpires = undefined;
   await user.save();
-  res.json({ message: 'Password updated. You can now log in' });
+  try {
+    await sendEmail({
+      to: user.email,
+      subject: "Your CareBook App password was changed",
+      text: "your CareBook was successfully changed. if you did not make this change, please contact CareBook support.", 
+    });
+  } catch (error) {
+    console.error("Failed to send password change notification:", error);
+  }
+   res.json({ message: 'Password updated. You can now log in' });
 }

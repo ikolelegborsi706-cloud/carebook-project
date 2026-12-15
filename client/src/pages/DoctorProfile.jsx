@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useFetch } from '../hooks/useFetch.js';
-// import BookingForm from '../components/BookingForm.jsx';
+import BookingForm from '../components/BookingForm.jsx';
 import Stars from '../components/Stars.jsx';
 import Avatar from '../components/Avatar.jsx';
 import { visitTypesText } from '../labels.js';
@@ -96,7 +96,7 @@ export default function DoctorProfile() {
             <Reviews doctorId={doctor._id} />
           </section>
         </div>
-        {/* <BookingForm doctor={doctor} /> */}
+        <BookingForm doctor={doctor} />
       </div>
     </>
   );

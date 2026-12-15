@@ -4,9 +4,7 @@ import { doctorsDetails } from '../data/sampleDoctors'
 import { doctorSpecialties } from '../data/specialties'
 import Avatar from '../components/Avatar'
 import { TiTick } from "react-icons/ti";
-import { FaSearch } from "react-icons/fa";
-import { SlCalender } from "react-icons/sl";
-import { AiOutlineSafety } from "react-icons/ai";
+
 import { FEATURES } from '../data/features'
 import { FaArrowRight } from "react-icons/fa6";
 import heroImage from "../assets/illustrations/hero-heartbeat.svg"
@@ -42,8 +40,8 @@ function HomePage() {
         {
           FEATURES.map((feature) => (
             <div className="card feature" key={feature.id}>
-              <span className="feature-icon">
-                {feature.icon}
+              <span className={`feature-icon ${feature.tone}`}>
+                <feature.Icon size={22} />
               </span>
               <h3>{feature.title}</h3>
               <p className="muted">

@@ -264,6 +264,21 @@ margin-top: 0.8rem;
   place-items: center;
   background-color: var(--info-bg);
 }
+
+.feature-icon.green {
+  background: var(--soft);
+  color: var(--brand);
+}
+
+.feature-icon.coral {
+  background: #fdeee9;
+  color: #c4532f;
+}
+
+.feature-icon.blue {
+  background: var(--info-bg);
+  color: var(--info);
+}
 .see-all {
   display: inline-flex;
   align-items: center;
