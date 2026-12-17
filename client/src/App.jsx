@@ -18,6 +18,8 @@ import ProtectedRoute from "./components/protectedRoute"
 import "./App.css";
 import { PatientAppointments, PatientNotes, PatientOverview, PatientPayments } from './pages/Dashboards/PatientDashboard'
 import Doctors from './pages/Doctors'
+import PaymentReturn from './pages/PaymentReturn'
+import Receipt from './pages/Receipt'
 
 function DashboardRedirect() {
   const { user } = useAuth();
@@ -59,7 +61,8 @@ function App() {
           </Route>
           {/* {Restricts payment return and receipts to sign-in patients.} */}
           <Route element={<ProtectedRoute roles={['patient']} />}>
-
+              <Route path='/payment/return' element={<PaymentReturn />} />
+            <Route path='/payment/receipt/:id' element={<Receipt />} />
           </Route>
           <Route path='*' element={<NotFound />} />
         </Route>

@@ -5,16 +5,15 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { useFetch } from '../../hooks/useFetch.js';
 import SlotPicker from '../../components/SlotPicker.jsx';
 import Avatar from '../../components/Avatar.jsx';
-import { FiClock } from "react-icons/fi";
-import { FaPlus } from "react-icons/fa";
-
 import {
   PageHead, StatGrid, Stat, Panel, PanelLink, Pill, Empty, Segmented, ErrorNote, ConfirmButton,
-} from '../../pages/Dashboards/layout/parts.jsx';
+} from  './layout/parts.jsx'
 import {
   APPOINTMENT_STATUS, PAYMENT_STATUS, VISIT_LABELS, clinicNow, formatDate, formatTime, greeting,
   isUpcoming, nairaFromKobo, relativeDay, timeRange,
 } from '../../labels.js';
+import { FiClock } from "react-icons/fi";
+import { FaPlus } from "react-icons/fa6";
 
 // ---------- Shared pieces ----------
 
@@ -256,7 +255,7 @@ export function PatientOverview() {
       )}
       {held.length > 0 && (
         <p className="notice warn">
-          <FiClock /> You have {held.length} slot{held.length === 1 ? '' : 's'} held while you pay. Complete payment before the hold ends, or the slot is released.
+          <FiClock/> You have {held.length} slot{held.length === 1 ? '' : 's'} held while you pay. Complete payment before the hold ends, or the slot is released.
         </p>
       )}
 
@@ -312,7 +311,7 @@ export function PatientAppointments() {
   return (
     <>
       <PageHead title="My appointments">
-        <Link className="btn" to="/doctors"><Icon name="plus" size={16} /> Book appointment</Link>
+        <Link className="btn" to="/doctors"><FaPlus/> Book appointment</Link>
       </PageHead>
       <ErrorNote>{error}</ErrorNote>
       <Panel

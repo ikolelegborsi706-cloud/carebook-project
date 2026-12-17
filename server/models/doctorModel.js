@@ -5,7 +5,7 @@ export const VISIT_TYPES = ["in_person", "video"];
 // Defines abdoctor's available time for a specific day of the week.
 const availabilitySchema = new mongoose.Schema(
     {
-        dayOfweek: { type: Number, min: 0, max: 6, required: true},
+        dayOfWeek: { type: Number, min: 0, max: 6, required: true},
         start: {type: String, required: true},
         end: {type: String, required: true},
     },

@@ -1,8 +1,10 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import logoOnDarkBg from "../assets/logo/logo-on-dark.svg"
+import { useAuth } from '../context/AuthContext.jsx'
 
 function Footer() {
+  const {user} = useAuth();
   return (
     <footer className='footer'>
         <div className='footer-inner'>
@@ -26,8 +28,14 @@ function Footer() {
          </nav>
          <nav className="footer-col">
            <h2>Account</h2>
-          <Link to={"/login"}>Log in</Link>
-          <Link to={"/register"}>Create account</Link>
+            {user ? (
+              <Link to={`/${user.role}`}>Go to Dashboard</Link>
+            ) : (
+              <>
+                <Link to={"/login"}>Log in</Link>
+                <Link to={"/register"}>Create account</Link>
+              </>
+            )}
           <Link to={"/forgot-password"}>Forgot password</Link>
          </nav>
         </div>

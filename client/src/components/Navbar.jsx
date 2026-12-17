@@ -1,7 +1,11 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
+
+
 
 function Navbar() {
+  const {user} = useAuth();
   return (
     <>
         <div>
@@ -11,8 +15,15 @@ function Navbar() {
          <Link to={""} className='link'>For Doctors</Link>
         </div>
         <div>
-            <Link to={"/login"} className='link auth-btn'>Log in</Link>
-            <Link to={"/register"} className='link reg-btn'>Create account</Link>
+           {user ? (
+            <Link to={`/${user.role}`} className='link reg-btn'>Go to Dashboard</Link>
+           ) : (
+            <> 
+             <Link to={"/login"} className='link auth-btn'>Log in</Link>
+            <Link to={"/register"} className='link reg-btn'>Create account</Link> 
+            </>
+           ) 
+           }
         </div>
     </>
   )
